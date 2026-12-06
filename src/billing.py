@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import math
 import os
 from typing import Any, Callable, Dict, Optional, Sequence
 
@@ -29,6 +30,26 @@ def _micros_to_usd(micros: int) -> float:
     return round(micros / MICRO_USD_SCALE, 6)
 
 
+def _is_finite_positive(value: Optional[float]) -> bool:
+    if value is None:
+        return False
+    try:
+        numeric = float(value)
+    except (TypeError, ValueError):
+        return False
+    return math.isfinite(numeric) and numeric > 0
+
+
+def _is_finite_non_negative(value: Optional[float]) -> bool:
+    if value is None:
+        return False
+    try:
+        numeric = float(value)
+    except (TypeError, ValueError):
+        return False
+    return math.isfinite(numeric) and numeric >= 0
+
+
 def read_env_budget_limit_usd() -> Optional[float]:
     """Read Apify platform budget ceiling env var if configured."""
     raw = os.environ.get("ACTOR_MAX_TOTAL_CHARGE_USD", "").strip()
@@ -38,7 +59,7 @@ def read_env_budget_limit_usd() -> Optional[float]:
         parsed = float(raw)
     except ValueError:
         return None
-    if parsed <= 0:
+    if not _is_finite_positive(parsed):
         return None
     return round(parsed, 6)
 
@@ -49,9 +70,9 @@ def resolve_effective_budget_limit_usd(
 ) -> Optional[float]:
     """Return the strictest active USD budget cap between explicit and platform limits."""
     candidates = [
-        val
+        float(val)
         for val in (explicit_limit_usd, platform_limit_usd)
-        if val is not None and val > 0
+        if _is_finite_positive(val)
     ]
     if not candidates:
         return None
@@ -87,7 +108,7 @@ class PPEBillingGuard:
 
         self._budget_limit_micros: Optional[int] = (
             _usd_to_micros(budget_limit_usd)
-            if budget_limit_usd is not None and budget_limit_usd >= 0
+            if _is_finite_non_negative(budget_limit_usd)
             else None
         )
         self._total_charged_micros: int = 0
@@ -249,7 +270,8 @@ def estimate_ppe_cost(
     max_cost = calc(max_queries, max_emitted)
 
     budget_assessment = "unbounded"
-    if max_total_charge_usd is not None:
+    if _is_finite_non_negative(max_total_charge_usd):
+        assert max_total_charge_usd is not None
         if max_total_charge_usd < prices[EVENT_ACTOR_START]:
             budget_assessment = "below_actor_start_minimum"
         elif max_total_charge_usd < min_cost:

@@ -17,6 +17,7 @@ from src.billing import (
     EVENT_SOURCE_QUERY,
     PPEBillingGuard,
     estimate_ppe_cost,
+    resolve_effective_budget_limit_usd,
 )
 from src.engine import run_radar
 from src.main import load_fixture_bundle
@@ -132,6 +133,19 @@ class TestPPEBillingGuard(unittest.TestCase):
             est["estimatesUsd"]["typicalRunUsd"], est["estimatesUsd"]["maximumCeilingUsd"]
         )
         self.assertEqual(est["budgetAssessment"], "soft_stop_may_cap_items_or_releases")
+
+    def test_non_finite_budget_limit_treated_as_unbounded(self) -> None:
+        self.assertIsNone(resolve_effective_budget_limit_usd(None, float("inf")))
+        self.assertIsNone(resolve_effective_budget_limit_usd(float("nan"), float("inf")))
+        self.assertEqual(resolve_effective_budget_limit_usd(0.25, float("inf")), 0.25)
+
+        for non_finite in (float("inf"), float("-inf"), float("nan")):
+            guard = PPEBillingGuard(budget_limit_usd=non_finite)
+            self.assertIsNone(guard.budget_limit_usd)
+            self.assertIsNone(guard.remaining_budget_usd())
+            decision = guard.charge(EVENT_ACTOR_START, 1)
+            self.assertEqual(decision.charged_count, 1)
+            self.assertFalse(decision.limit_reached)
 
 
 if __name__ == "__main__":
