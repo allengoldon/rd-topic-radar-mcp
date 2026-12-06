@@ -1,6 +1,7 @@
 {
   "actorOutputSchemaVersion": 1,
   "title": "Global R&D Topic Radar Output",
+  "type": "object",
   "properties": {
     "summary": {
       "type": "string",

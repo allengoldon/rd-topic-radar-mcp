@@ -14,11 +14,7 @@
     "sources": {
       "title": "Official Data Sources",
       "type": "array",
-      "description": "Select which official public APIs to query.",
-      "items": {
-        "type": "string",
-        "enum": ["arxiv", "github", "openalex"]
-      },
+      "description": "Select which official public APIs to query (supported: arxiv, github, openalex).",
       "default": ["arxiv", "github", "openalex"],
       "editor": "stringList"
     },
@@ -56,9 +52,6 @@
       "title": "Explicit GitHub Repositories (owner/repo)",
       "type": "array",
       "description": "Optional list of specific public 'owner/repo' repositories whose recent releases should always be checked.",
-      "items": {
-        "type": "string"
-      },
       "default": [],
       "editor": "stringList"
     },
