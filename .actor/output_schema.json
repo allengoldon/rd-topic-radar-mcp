@@ -1,0 +1,21 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Global R&D Topic Radar Output",
+  "properties": {
+    "summary": {
+      "type": "string",
+      "title": "Run Summary & Billing JSON",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    },
+    "markdownReport": {
+      "type": "string",
+      "title": "Executive Markdown R&D Brief",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/REPORT.md"
+    },
+    "items": {
+      "type": "string",
+      "title": "Deduplicated & Scored R&D Items Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

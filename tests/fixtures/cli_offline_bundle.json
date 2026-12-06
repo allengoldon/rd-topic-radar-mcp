@@ -1,0 +1,8 @@
+{
+  "arxiv_xml_file": "arxiv_sample.xml",
+  "github_search_file": "github_search_sample.json",
+  "github_releases_files": {
+    "open-eval-labs/agentic-rag-eval": "github_releases_sample.json"
+  },
+  "openalex_works_file": "openalex_works_sample.json"
+}

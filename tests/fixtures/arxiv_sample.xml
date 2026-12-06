@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <title type="html">ArXiv Query: search_query=all:agentic AND all:rag AND all:evaluation</title>
+  <id>https://arxiv.org/api/query?search_query=agentic+rag+evaluation</id>
+  <updated>2026-11-30T00:00:00Z</updated>
+  <entry>
+    <id>http://arxiv.org/abs/2611.04210v2</id>
+    <updated>2026-11-28T14:22:00Z</updated>
+    <published>2026-11-24T09:15:00Z</published>
+    <title>
+      Agentic RAG Evaluation: Benchmarking Multi-Hop Retrieval Fidelity
+      and Verifiable Citation Grounding
+    </title>
+    <summary>
+      We introduce a reproducible benchmark for agentic RAG evaluation across
+      multi-hop scientific corpora, measuring retrieval recall, citation faithfulness,
+      and tool-call latency under strict compute budgets.
+    </summary>
+    <author><name>Elena Rostova</name></author>
+    <author><name>Marcus Chen</name></author>
+    <arxiv:doi>10.48550/arXiv.2611.04210</arxiv:doi>
+    <link href="http://arxiv.org/abs/2611.04210v2" rel="alternate" type="text/html"/>
+    <link title="pdf" href="http://arxiv.org/pdf/2611.04210v2" rel="related" type="application/pdf"/>
+    <arxiv:primary_category term="cs.CL"/>
+    <category term="cs.CL"/>
+    <category term="cs.AI"/>
+    <category term="cs.IR"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.09871v1</id>
+    <updated>2026-11-29T18:00:00Z</updated>
+    <published>2026-11-29T18:00:00Z</published>
+    <title>Lightweight Self-Correcting Retrieval Graphs for Small Language Models</title>
+    <summary>
+      An open-weights architecture combining sparse BM25 pre-filtering with
+      deterministic citation verification for low-latency agentic RAG workflows.
+    </summary>
+    <author><name>Priya Nair</name></author>
+    <link href="http://arxiv.org/abs/2611.09871v1" rel="alternate" type="text/html"/>
+    <arxiv:primary_category term="cs.IR"/>
+    <category term="cs.IR"/>
+    <category term="cs.LG"/>
+  </entry>
+</feed>

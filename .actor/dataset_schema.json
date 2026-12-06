@@ -1,0 +1,64 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "itemId": { "type": "string" },
+      "topic": { "type": "string" },
+      "source": { "type": "string" },
+      "sourcesMerged": { "type": "array", "items": { "type": "string" } },
+      "itemType": { "type": "string" },
+      "title": { "type": "string" },
+      "url": { "type": "string" },
+      "publishedAt": { "type": "string" },
+      "updatedAt": { "type": "string" },
+      "authorsOrOwner": { "type": "array", "items": { "type": "string" } },
+      "summary": { "type": "string" },
+      "tags": { "type": "array", "items": { "type": "string" } },
+      "doi": { "type": "string" },
+      "arxivId": { "type": "string" },
+      "repoFullName": { "type": "string" },
+      "releaseTag": { "type": "string" },
+      "citationsCount": { "type": "integer" },
+      "starsCount": { "type": "integer" },
+      "forksCount": { "type": "integer" },
+      "isOpenAccess": { "type": "boolean" },
+      "recencyScore": { "type": "number" },
+      "impactScore": { "type": "number" },
+      "relevanceScore": { "type": "number" },
+      "compositeScore": { "type": "number" },
+      "signalTier": { "type": "string" },
+      "fetchedAt": { "type": "string" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "R&D Intelligence Signals",
+      "transformation": {
+        "fields": [
+          "signalTier",
+          "compositeScore",
+          "source",
+          "title",
+          "publishedAt",
+          "citationsCount",
+          "starsCount",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "signalTier": { "label": "Tier", "format": "text" },
+          "compositeScore": { "label": "Score", "format": "number" },
+          "source": { "label": "Source", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "publishedAt": { "label": "Published", "format": "text" },
+          "citationsCount": { "label": "Citations", "format": "number" },
+          "starsCount": { "label": "Stars", "format": "number" },
+          "url": { "label": "Reference", "format": "link" }
+        }
+      }
+    }
+  }
+}

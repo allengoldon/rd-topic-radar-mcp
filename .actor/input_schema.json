@@ -1,0 +1,102 @@
+{
+  "title": "Global R&D Topic Radar Input",
+  "description": "Query official open research and engineering APIs (arXiv, GitHub Public Search/Releases, and OpenAlex) for a technical topic and receive deduplicated, impact-scored intelligence items plus a Markdown briefing.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "topic": {
+      "title": "R&D Topic Query",
+      "type": "string",
+      "description": "Primary research or engineering topic to track across arXiv, GitHub, and OpenAlex (e.g., 'agentic rag evaluation', 'solid state battery electrolyte', 'rust wasm runtime').",
+      "editor": "textfield",
+      "prefill": "agentic rag evaluation"
+    },
+    "sources": {
+      "title": "Official Data Sources",
+      "type": "array",
+      "description": "Select which official public APIs to query.",
+      "items": {
+        "type": "string",
+        "enum": ["arxiv", "github", "openalex"]
+      },
+      "default": ["arxiv", "github", "openalex"],
+      "editor": "stringList"
+    },
+    "daysBack": {
+      "title": "Lookback Window (Days)",
+      "type": "integer",
+      "description": "Lookback window in days used for source filtering and recency decay scoring.",
+      "minimum": 1,
+      "maximum": 3650,
+      "default": 90
+    },
+    "maxItemsPerSource": {
+      "title": "Max Raw Items Per Source",
+      "type": "integer",
+      "description": "Maximum number of raw records fetched from each enabled official API.",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 10
+    },
+    "maxOutputItems": {
+      "title": "Max Emitted Ranked Items",
+      "type": "integer",
+      "description": "Maximum number of deduplicated, scored R&D items emitted to the dataset and Markdown digest.",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 25
+    },
+    "includeGithubReleases": {
+      "title": "Include GitHub Repository Releases",
+      "type": "boolean",
+      "description": "When GitHub is enabled, also fetch recent official releases for the top matched repositories (up to 3 repositories plus any explicit githubRepos).",
+      "default": true
+    },
+    "githubRepos": {
+      "title": "Explicit GitHub Repositories (owner/repo)",
+      "type": "array",
+      "description": "Optional list of specific public 'owner/repo' repositories whose recent releases should always be checked.",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "editor": "stringList"
+    },
+    "minCitationsOrStars": {
+      "title": "Minimum Citations or GitHub Stars",
+      "type": "integer",
+      "description": "Optional minimum threshold on citation count or GitHub star count. Set to 0 to include newly published zero-citation preprints and emerging releases.",
+      "minimum": 0,
+      "maximum": 100000,
+      "default": 0
+    },
+    "openalexMailto": {
+      "title": "OpenAlex Polite Pool Email (Optional)",
+      "type": "string",
+      "description": "Optional contact email passed as OpenAlex's official 'mailto' polite-pool parameter for more reliable upstream routing.",
+      "editor": "textfield"
+    },
+    "maxTotalChargeUsd": {
+      "title": "Soft Budget Cap (USD, Optional)",
+      "type": "number",
+      "description": "Optional Pay-Per-Event spending ceiling in USD. The Actor performs a graceful soft-stop before exceeding this cap while preserving already collected intelligence.",
+      "minimum": 0.01,
+      "maximum": 50
+    },
+    "requestTimeoutSec": {
+      "title": "HTTP Timeout (Seconds)",
+      "type": "integer",
+      "description": "Per-request HTTPS timeout in seconds.",
+      "minimum": 3,
+      "maximum": 60,
+      "default": 20
+    },
+    "includeMarkdownDigest": {
+      "title": "Generate Markdown Executive Brief",
+      "type": "boolean",
+      "description": "When enabled, saves a structured Markdown report to Key-Value Store key REPORT.md.",
+      "default": true
+    }
+  },
+  "required": ["topic"]
+}

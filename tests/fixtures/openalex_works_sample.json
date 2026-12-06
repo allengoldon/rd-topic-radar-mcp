@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "count": 2,
+    "per_page": 10
+  },
+  "results": [
+    {
+      "id": "https://openalex.org/W4401234567",
+      "doi": "https://doi.org/10.48550/arXiv.2611.04210",
+      "ids": {
+        "openalex": "https://openalex.org/W4401234567",
+        "doi": "https://doi.org/10.48550/arXiv.2611.04210",
+        "arxiv": "https://arxiv.org/abs/2611.04210"
+      },
+      "display_name": "Agentic RAG Evaluation: Benchmarking Multi-Hop Retrieval Fidelity and Verifiable Citation Grounding",
+      "publication_date": "2026-11-24",
+      "updated_date": "2026-11-29T06:00:00Z",
+      "cited_by_count": 148,
+      "open_access": {
+        "is_oa": true,
+        "oa_url": "https://arxiv.org/abs/2611.04210"
+      },
+      "primary_location": {
+        "landing_page_url": "https://arxiv.org/abs/2611.04210",
+        "source": {
+          "display_name": "arXiv"
+        }
+      },
+      "authorships": [
+        { "author": { "display_name": "Elena Rostova" } },
+        { "author": { "display_name": "Marcus Chen" } }
+      ],
+      "topics": [
+        { "display_name": "Information Retrieval" },
+        { "display_name": "Large Language Models" }
+      ],
+      "abstract_inverted_index": {
+        "Benchmarking": [0],
+        "agentic": [1],
+        "RAG": [2],
+        "evaluation": [3],
+        "with": [4],
+        "verifiable": [5],
+        "citations.": [6]
+      }
+    },
+    {
+      "id": "https://openalex.org/W4409876543",
+      "doi": "https://doi.org/10.1145/3612345.3619999",
+      "ids": {
+        "openalex": "https://openalex.org/W4409876543",
+        "doi": "https://doi.org/10.1145/3612345.3619999"
+      },
+      "display_name": "Enterprise Knowledge Graph Grounding for Retrieval-Augmented Decision Agents",
+      "publication_date": "2026-10-15",
+      "updated_date": "2026-11-10T00:00:00Z",
+      "cited_by_count": 215,
+      "open_access": {
+        "is_oa": true,
+        "oa_url": "https://dl.acm.org/doi/10.1145/3612345.3619999"
+      },
+      "primary_location": {
+        "landing_page_url": "https://dl.acm.org/doi/10.1145/3612345.3619999",
+        "source": {
+          "display_name": "ACM SIGIR"
+        }
+      },
+      "authorships": [
+        { "author": { "display_name": "David Lindholm" } },
+        { "author": { "display_name": "Sora Takahashi" } }
+      ],
+      "topics": [
+        { "display_name": "Knowledge Graphs" },
+        { "display_name": "Retrieval-Augmented Generation" }
+      ],
+      "abstract_inverted_index": {
+        "Enterprise": [0],
+        "evaluation": [1],
+        "of": [2],
+        "retrieval-augmented": [3],
+        "decision": [4],
+        "agents": [5],
+        "grounded": [6],
+        "in": [7],
+        "structured": [8],
+        "graphs.": [9]
+      }
+    }
+  ]
+}

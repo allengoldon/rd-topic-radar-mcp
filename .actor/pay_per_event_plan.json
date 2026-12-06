@@ -1,0 +1,28 @@
+{
+  "pricingModel": "PAY_PER_EVENT",
+  "notes": "Configure these exact event identifiers in Apify Console -> Actor -> Monetization -> Pay-per-event before publishing.",
+  "events": {
+    "apify-actor-start": {
+      "title": "Actor Run Start",
+      "description": "Charged once when a Global R&D Topic Radar Actor run starts.",
+      "recommendedPriceUsd": 0.005
+    },
+    "rd-source-query": {
+      "title": "Official R&D API Source Query",
+      "description": "Charged once per official upstream API call executed against arXiv Atom API, GitHub Public Search/Releases API, or OpenAlex Works API.",
+      "recommendedPriceUsd": 0.008
+    },
+    "rd-item-enriched": {
+      "title": "Enriched & Ranked R&D Intelligence Item",
+      "description": "Charged once per deduplicated, impact-scored R&D item emitted to the output dataset.",
+      "recommendedPriceUsd": 0.002
+    }
+  },
+  "unitEconomicsEstimate": {
+    "memoryMbytes": 256,
+    "typicalRunSeconds": 3.5,
+    "estimatedPlatformCostUsd": 0.0003,
+    "sampleRunRevenue3Sources20ItemsUsd": 0.069,
+    "estimatedNetCreatorMarginPct": 79.1
+  }
+}

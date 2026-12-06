@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "rd-topic-radar-mcp",
+  "title": "Global R&D Topic Radar (arXiv + GitHub + OpenAlex + MCP)",
+  "description": "Aggregate and rank live R&D signals across arXiv Atom API, GitHub Public Repositories & Releases API, and OpenAlex Scholarly Works API. Features cross-source deduplication, deterministic recency and impact scoring, executive Markdown briefs, Pay-Per-Event budget guards, and a native JSON-RPC 2.0 MCP server.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "defaultMemoryMbytes": 256
+}
