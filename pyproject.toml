@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rd-topic-radar-mcp"
+version = "0.1.0"
+description = "Unified R&D intelligence radar across arXiv Atom API, GitHub Search/Releases, and OpenAlex Works with JSON-RPC 2.0 MCP server and Apify PPE support."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{name = "DevPulse Labs"}]
+keywords = ["mcp", "model-context-protocol", "arxiv", "github", "openalex", "research-radar", "apify"]
+dependencies = []
+
+[project.optional-dependencies]
+apify = ["apify>=2.0.0,<5.0.0"]
+
+[project.urls]
+Homepage = "https://apify.com/devpulse_labs/rd-topic-radar-mcp"
+Repository = "https://github.com/allengoldon/rd-topic-radar-mcp"
+
+[project.scripts]
+rd-topic-radar-mcp = "src.main:main"
+rd-topic-radar-mcp-server = "src.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
