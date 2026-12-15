@@ -15,5 +15,13 @@
   "storages": {
     "dataset": "./dataset_schema.json"
   },
-  "defaultMemoryMbytes": 256
+  "defaultMemoryMbytes": 256,
+  "seoTitle": "arXiv, GitHub & OpenAlex R&D Topic Radar MCP",
+  "seoDescription": "Zero-config R&D intelligence MCP aggregating arXiv preprints, GitHub repos and releases, and OpenAlex citations with 0-100 scoring and no API keys.",
+  "categories": [
+    "MCP_SERVER",
+    "AI",
+    "AGENTS",
+    "OPEN_SOURCE"
+  ]
 }

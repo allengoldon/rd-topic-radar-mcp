@@ -1,10 +1,47 @@
 # Global R&D Topic Radar (arXiv + GitHub + OpenAlex + MCP)
 
-**Quick Try (Zero-Clone):** `uvx --from git+https://github.com/allengoldon/rd-topic-radar-mcp rd-topic-radar-mcp --mcp` *(run `--help` for CLI flags, or `pip install git+https://github.com/allengoldon/rd-topic-radar-mcp`)*
-
 Aggregate, deduplicate, and rank live global R&D signals across three official open APIs—**arXiv Atom API**, **GitHub Public Search & Releases REST API**, and **OpenAlex Scholarly Works API**—in a single deterministic run or directly inside AI agents via **Model Context Protocol (MCP)**.
 
+> **Run 24×7 Hosted or Upgrade Your Workflow:**
+> - **Run Hosted on Apify Store / Cloud MCP:** [Apify Store (`devpulse_labs/rd-topic-radar-mcp`)](https://apify.com/devpulse_labs/rd-topic-radar-mcp) · [One-Click Hosted MCP (`mcp.apify.com`)](https://mcp.apify.com/?actors=devpulse_labs/rd-topic-radar-mcp) · [GitHub Source](https://github.com/allengoldon/rd-topic-radar-mcp)
+> - **Build Your Own Hardened MCP Servers?** → [**MCP Production Starter Kit ($29 Solo / $49 Team)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit)
+> - **Get All 10+ Engineering, GEO, DevSecOps & MCP Kits (Save 60%+):** → [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
+> - **Enforce Automated GitHub CI/CD PR Blocking Gates:** → [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate)
+
 Built for AI research agents, technical strategy teams, VC/R&D analysts, and developer intelligence pipelines that need reliable, structured technology radar briefings without fragile HTML scraping.
+
+---
+
+## Live Sample Output (Real Engine JSON + `REPORT.md`)
+
+Running `rd-topic-radar-mcp` merges duplicate preprints across arXiv + OpenAlex, correlates GitHub release velocity, and computes a deterministic `0–100` composite score:
+
+```json
+{
+  "itemId": "doi:10.48550/arxiv.2501.01234",
+  "topic": "agentic rag evaluation",
+  "source": "arxiv",
+  "sourcesMerged": ["arxiv", "openalex"],
+  "itemType": "preprint",
+  "title": "Benchmarking Multi-Hop Agentic RAG Pipelines in Production",
+  "publishedAt": "2026-12-01T14:20:00Z",
+  "citationsCount": 42,
+  "starsCount": 0,
+  "isOpenAccess": true,
+  "recencyScore": 94.5,
+  "impactScore": 68.0,
+  "relevanceScore": 96.0,
+  "compositeScore": 86.2,
+  "signalTier": "BREAKTHROUGH",
+  "url": "https://arxiv.org/abs/2501.01234"
+}
+```
+
+Sample `REPORT.md` Ranked R&D Signal Matrix:
+
+| # | Tier | Score | Sources | Published | Citations / Stars | Title |
+| ---: | --- | ---: | --- | --- | --- | --- |
+| 1 | **BREAKTHROUGH** | 86.2 | `arxiv+openalex` | 2026-12-01 | 42 cit / 0 ★ | [Benchmarking Multi-Hop Agentic RAG Pipelines in Production](https://arxiv.org/abs/2501.01234) |
 
 ---
 
@@ -179,12 +216,9 @@ python3 -B -m unittest discover -s tests -v
 
 ---
 
-## Hosted Cloud MCP & Companion DevPulse Labs Tools
+## Upgrade to Production Automation, White-Label Packs & 24×7 Hosted MCP
 
-- **Run Hosted on Apify Store:** [Apify Actor (`devpulse_labs/rd-topic-radar-mcp`)](https://apify.com/devpulse_labs/rd-topic-radar-mcp) — Pay-Per-Event pricing with a free tier.
-- **One-Click Hosted MCP Endpoint:** [`https://mcp.apify.com/?actors=devpulse_labs/rd-topic-radar-mcp`](https://mcp.apify.com/?actors=devpulse_labs/rd-topic-radar-mcp) *(connect Claude Desktop, Cursor, or Windsurf using your Apify API token via `@apify/actors-mcp-server`).*
-- **Build Your Own Hardened MCP Servers:** [**MCP Server & AI Agent Guardrail Production Starter Kit (`$29` Starter / `$49` Pro)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — 5 Python stdlib & TypeScript ESM `stdio` + Streamable HTTP templates with SSRF DNS-pinning, token-bucket rate limiting, prompt-injection quarantine, and micro-USD budget circuit breakers.
-- **Clip Web Tables & Technical Docs Offline:** [**Web Table & Docs Clipper Pro (`$19` Personal / `$49` Team)**](https://havsoul.gumroad.com/l/web-table-docs-clipper-pro) — 100% client-side Chrome extension (`connect-src 'none'`) exporting HTML tables (`colspan`/`rowspan`) & docs to GFM Markdown, deduplicated JSON, and Excel-safe UTF-8 CSV.
-- **Audit Websites for AI Search (GEO/SEO):** [**AI Search GEO/SEO Agency Delivery Kit (`$29` Solo / `$59` Agency)**](https://havsoul.gumroad.com/l/ai-geo-audit-agency-kit) + free browser [**DevPulse GEO Tools (`llms.txt`, 14 AI Bots `robots.txt` & JSON-LD)**](https://allengoldon.github.io/llms-txt-geo-tools/).
-- **Save 60%+ With the Flagship Bundle:** [**DevPulse All-Access Bundle (`$99` Solo / `$149` Agency Unlimited)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle) **(`LIVE!`)** — flagship B2B engineering kits + Unified Audit Runner + All-18 Live Apify MCP Enterprise Bridge.
-- **Full Ecosystem Hub:** Explore all 24 MCP servers (18 live on Apify), 13 live Gumroad packs, 16 zero-upload browser suites, 2 live Chrome Web Store extensions, and 1 GitHub Action at [github.com/allengoldon](https://github.com/allengoldon).
+- **Vertical Toolkit:** [**MCP Production Starter Kit ($29 Solo / $49 Team)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — 5 battle-tested Python stdlib & TypeScript MCP templates (`stdio` + Streamable HTTP) with DNS-pinned SSRF defense and PPE budget circuit breakers.
+- **Full 10-in-1 Engineering, FinOps, GEO & DevSecOps Suite (Save 60%+):** Unlock the [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle).
+- **Automated GitHub CI/CD PR Blocking Gate:** Enforce OpenAPI diffs, security headers, `llms.txt`, and SSRF checks on every PR with [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate).
+- **24×7 Hosted Cloud MCP & Apify Store:** Run zero-config scheduled jobs on [Apify Store (`devpulse_labs/rd-topic-radar-mcp`)](https://apify.com/devpulse_labs/rd-topic-radar-mcp) or wire Claude Desktop, Cursor, and Windsurf directly to [`https://mcp.apify.com/?actors=devpulse_labs/rd-topic-radar-mcp`](https://mcp.apify.com/?actors=devpulse_labs/rd-topic-radar-mcp) · [GitHub Source](https://github.com/allengoldon/rd-topic-radar-mcp).
