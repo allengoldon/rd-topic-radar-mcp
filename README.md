@@ -1,5 +1,7 @@
 # Global R&D Topic Radar (arXiv + GitHub + OpenAlex + MCP)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-allengoldon-rd-topic-radar-mcp-afafc89b/badge.svg)](https://www.tensorblock.co/mcp/servers/github-allengoldon-rd-topic-radar-mcp-afafc89b)
+
 Aggregate, deduplicate, and rank live global R&D signals across three official open APIs—**arXiv Atom API**, **GitHub Public Search & Releases REST API**, and **OpenAlex Scholarly Works API**—in a single deterministic run or directly inside AI agents via **Model Context Protocol (MCP)**.
 
 > **Run 24×7 Hosted or Upgrade Your Workflow:**
