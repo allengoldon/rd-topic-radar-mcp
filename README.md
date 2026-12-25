@@ -68,7 +68,7 @@ Sample `REPORT.md` Ranked R&D Signal Matrix:
 ## Compliance, Security & Zero-Scraping Guarantee
 
 - **100% Official Open Public APIs**: Connects strictly to `export.arxiv.org`, `api.github.com`, and `api.openalex.org`.
-- **Zero Anti-Bot Bypass / Zero PII Collection**: No headless browser automation, no CAPTCHA bypassing, no paywall circumvention, no authenticated scraping, and no personal contact harvesting.
+- **Zero Anti-Bot Bypass / Zero PII Collection**: Strictly official public APIs only — no headless browser automation, no paywall circumvention, no authenticated scraping, and no personal contact harvesting.
 - **SSRF-Hardened HTTPS Client**: Enforces HTTPS-only requests on port 443, strict public host allowlisting, DNS IP validation blocking private/loopback/link-local/cloud-metadata addresses, redirect target re-validation, and XML `DOCTYPE`/`ENTITY` rejection.
 
 ---
