@@ -1,14 +1,12 @@
 # Global R&D Topic Radar (arXiv + GitHub + OpenAlex + MCP)
 
-Aggregate, deduplicate, and rank live global R&D signals across three official open APIs—**arXiv Atom API**, **GitHub Public Search & Releases REST API**, and **OpenAlex Scholarly Works API**—in a single deterministic run or directly inside AI agents via **Model Context Protocol (MCP)**.
+**Aggregate, deduplicate, and rank live global R&D signals across official arXiv Atom, GitHub Search & Releases REST, and OpenAlex Scholarly Works APIs with deterministic `0–100` impact scoring and `REPORT.md` briefs — zero scraping, zero API keys.**
 
-> **Run 24×7 Hosted or Upgrade Your Workflow:**
-> - **Run Hosted on Apify Store / Cloud MCP:** [Apify Store (`devpulse_labs/rd-topic-radar-mcp`)](https://apify.com/devpulse_labs/rd-topic-radar-mcp) · [One-Click Hosted MCP (`mcp.apify.com`)](https://mcp.apify.com/?actors=devpulse_labs/rd-topic-radar-mcp) · [GitHub Source](https://github.com/allengoldon/rd-topic-radar-mcp)
-> - **Build Your Own Hardened MCP Servers?** → [**MCP Production Starter Kit ($29 Solo / $49 Team)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit)
-> - **Get All 10+ Engineering, GEO, DevSecOps & MCP Kits (Save 60%+):** → [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
-> - **Enforce Automated GitHub CI/CD PR Blocking Gates:** → [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate)
+| ☁️ Try Hosted Cloud MCP (24×7) | ⚡ Run Zero-Install via `uvx` | 📄 White-Label Preview & Starter Kit |
+| --- | --- | --- |
+| [**Launch on Apify Cloud MCP →**](https://mcp.apify.com/?actors=devpulse_labs/rd-topic-radar-mcp)<br>[Apify Store (`devpulse_labs`)](https://apify.com/devpulse_labs/rd-topic-radar-mcp) | [**Copy `.vscode/mcp.json` & `uvx` →**](#quick-start-zero-install-uvx--ide-mcp-setup)<br>[GitHub Source](https://github.com/allengoldon/rd-topic-radar-mcp) | [**Preview White-Label PDF Dossier (`Cmd/Ctrl+P`) →**](https://allengoldon.github.io/previews/devsecops-compliance-dossier.html)<br>[**Buy MCP Starter Kit ($29/$49)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) · [**All-Access ($99/$149)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle) |
 
-Built for AI research agents, technical strategy teams, VC/R&D analysts, and developer intelligence pipelines that need reliable, structured technology radar briefings without fragile HTML scraping.
+> **Free Browser Sandboxes, Playbook & CI Gate:** [**Free MCP Client Sandbox Tester**](https://allengoldon.github.io/mcp-client-sandbox-tester/) · [**Free MCP Config Studio**](https://allengoldon.github.io/mcp-config-studio/) · [**MCP Server SSRF & DNS-Pinning Production Guide**](https://allengoldon.github.io/guides/mcp-server-ssrf-dns-pinning-production-guide.html) · [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate)
 
 ---
 
@@ -45,155 +43,22 @@ Sample `REPORT.md` Ranked R&D Signal Matrix:
 
 ---
 
-## Key Capabilities
+## Quick Start: Zero-Install `uvx` & IDE MCP Setup
 
-- **3 Official Public R&D Sources in One Unified Schema**
-  - **arXiv Official Atom API**: Fresh preprints, abstracts, authors, arXiv IDs, DOIs, and category taxonomies.
-  - **GitHub Public Search & Releases API**: Active open-source repositories, star/fork traction, topics, SPDX licenses, and recent official release notes.
-  - **OpenAlex Public Works API**: Citation velocity (`cited_by_count`), DOIs, reconstructed abstracts, open-access links, and cross-linked arXiv identifiers.
-- **Cross-Source Deduplication & Enrichment**
-  - Canonicalizes DOIs, versionless arXiv IDs, URLs (stripping tracking parameters), and normalized titles.
-  - Automatically merges duplicate records across arXiv and OpenAlex—combining fresh preprint metadata with live OpenAlex citation counts and awarding a cross-source verification signal.
-- **Deterministic Multi-Factor Scoring (0–100)**
-  - Transparent, reproducible formula combining **Relevance (40%)**, **Impact (35%)**, and **Recency (25%)**, assigning every item a clear signal tier: `BREAKTHROUGH`, `HIGH`, `MEDIUM`, or `EMERGING`.
-- **Dual Output: Structured Dataset + Executive Markdown Brief**
-  - Saves normalized records to the Apify Dataset, run telemetry & PPE accounting to Key-Value Store `SUMMARY`, and a clean Markdown digest to `REPORT.md`.
-- **Pay-Per-Event (PPE) Budget Soft-Stop**
-  - Respects `maxTotalChargeUsd` and Apify's `ACTOR_MAX_TOTAL_CHARGE_USD` ceiling, performing a graceful soft-stop before exceeding your budget while preserving already collected items.
-- **Native JSON-RPC 2.0 MCP Server**
-  - Exposes `search_rd_topic`, `get_source_coverage`, and `estimate_ppe_cost` for Claude Desktop, Cursor, n8n, and custom AI agent workflows.
+Core runtime and all unit tests rely strictly on the Python 3.9+ standard library (zero external dependencies).
 
----
-
-## Compliance, Security & Zero-Scraping Guarantee
-
-- **100% Official Open Public APIs**: Connects strictly to `export.arxiv.org`, `api.github.com`, and `api.openalex.org`.
-- **Zero Anti-Bot Bypass / Zero PII Collection**: Strictly official public APIs only — no headless browser automation, no paywall circumvention, no authenticated scraping, and no personal contact harvesting.
-- **SSRF-Hardened HTTPS Client**: Enforces HTTPS-only requests on port 443, strict public host allowlisting, DNS IP validation blocking private/loopback/link-local/cloud-metadata addresses, redirect target re-validation, and XML `DOCTYPE`/`ENTITY` rejection.
-
----
-
-## Input Configuration
-
-```json
-{
-  "topic": "agentic rag evaluation",
-  "sources": ["arxiv", "github", "openalex"],
-  "daysBack": 90,
-  "maxItemsPerSource": 10,
-  "maxOutputItems": 25,
-  "includeGithubReleases": true,
-  "githubRepos": [],
-  "minCitationsOrStars": 0,
-  "openalexMailto": "",
-  "maxTotalChargeUsd": 0.15,
-  "requestTimeoutSec": 20,
-  "includeMarkdownDigest": true
-}
-```
-
-### Input Fields
-
-| Field | Type | Default | Description |
-|---|---|---|---|
-| `topic` | `string` | *(required)* | Technical topic or research query to monitor across sources. |
-| `sources` | `string[]` | `["arxiv", "github", "openalex"]` | Official APIs to query. |
-| `daysBack` | `integer` | `90` | Lookback window in days (`1–3650`) for filtering and recency decay. |
-| `maxItemsPerSource` | `integer` | `10` | Max raw records fetched per API (`1–50`). |
-| `maxOutputItems` | `integer` | `25` | Max deduplicated & ranked items emitted (`1–100`). |
-| `includeGithubReleases` | `boolean` | `true` | Inspect latest releases for top matched GitHub repositories (up to 3 + explicit `githubRepos`). |
-| `githubRepos` | `string[]` | `[]` | Explicit public `owner/repo` repositories to inspect for recent releases. |
-| `minCitationsOrStars` | `integer` | `0` | Optional post-dedup minimum citation or star count filter. |
-| `openalexMailto` | `string` | `""` | Optional email for OpenAlex's official polite pool parameter. |
-| `maxTotalChargeUsd` | `number` | *(optional)* | Soft budget ceiling in USD; gracefully caps queries/items before exceeding limit. |
-| `requestTimeoutSec` | `integer` | `20` | Per-request HTTPS timeout (`3–60` seconds). |
-| `includeMarkdownDigest` | `boolean` | `true` | Persist an executive Markdown brief to Key-Value Store `REPORT.md`. |
-
----
-
-## Output Artifacts
-
-1. **Dataset (`items`)**: Standardized JSON items matching `.actor/dataset_schema.json`, including `itemId`, `source`, `sourcesMerged`, `itemType`, `title`, `url`, `publishedAt`, `authorsOrOwner`, `summary`, `tags`, `doi`, `arxivId`, `repoFullName`, `releaseTag`, `citationsCount`, `starsCount`, `forksCount`, `recencyScore`, `impactScore`, `relevanceScore`, `compositeScore`, and `signalTier`.
-2. **Key-Value Store (`SUMMARY`)**: Execution metrics, per-source status, deduplication counts, tier breakdown, and exact PPE billing ledger.
-3. **Key-Value Store (`REPORT.md`)**: Ready-to-share Markdown briefing with executive KPI table, ranked signal matrix, and detailed intelligence cards.
-
----
-
-## Pay-Per-Event (PPE) Pricing
-
-Designed for transparent, predictable unit economics with zero monthly lock-in:
-
-| Event Identifier | Billing Trigger | Recommended Price (USD) |
-|---|---|---:|
-| `apify-actor-start` | Charged once per Actor run start | `$0.005` |
-| `rd-source-query` | Charged once per official upstream API call (arXiv, GitHub search/release, OpenAlex) | `$0.008` |
-| `rd-item-enriched` | Charged once per deduplicated, scored R&D item emitted to output | `$0.002` |
-
-### Sample Run Cost Estimates
-
-| Scenario | Source Queries | Emitted Items | Estimated Total |
-|---|---:|---:|---:|
-| Quick Topic Pulse (3 sources, no release lookups, 10 items) | 3 | 10 | `$0.049` |
-| Standard R&D Radar (3 sources + 2 GitHub releases, 20 items) | 5 | 20 | `$0.085` |
-| Deep Cross-Source Sweep (3 sources + 3 releases, 25 items) | 6 | 25 | `$0.103` |
-
-Set `maxTotalChargeUsd` (or configure Apify's run spending limit) to enforce a strict soft-stop ceiling.
-
----
-
-## Model Context Protocol (MCP) Integration
-
-This package includes a zero-dependency standard **JSON-RPC 2.0 stdio MCP Server** (`python3 -m src.mcp_server`) as well as compatibility with Apify's hosted MCP Server endpoint.
-
-### Exposed MCP Tools
-
-1. **`search_rd_topic`** — Run a cross-source R&D scan across arXiv, GitHub, and OpenAlex with deduplication, scoring, and Markdown digest.
-2. **`get_source_coverage`** — Inspect official API endpoints, compliance rules, and extracted signal metadata.
-3. **`estimate_ppe_cost`** — Compute pre-run minimum, typical, and maximum PPE cost ceilings before executing queries.
-
-### Claude Desktop / Cursor Local MCP Configuration
-
-```json
-{
-  "mcpServers": {
-    "rd-topic-radar": {
-      "command": "python3",
-      "args": ["-m", "src.mcp_server"],
-      "cwd": "./rd-topic-radar-mcp"
-    }
-  }
-}
-```
-
-### Example MCP `tools/call` Payload
-
-```json
-{
-  "jsonrpc": "2.0",
-  "id": 3,
-  "method": "tools/call",
-  "params": {
-    "name": "search_rd_topic",
-    "arguments": {
-      "topic": "agentic rag evaluation",
-      "sources": ["arxiv", "github", "openalex"],
-      "daysBack": 60,
-      "maxOutputItems": 15,
-      "maxTotalChargeUsd": 0.10
-    }
-  }
-}
-```
-
----
-
-## Local CLI & Offline Verification
-
-Core runtime and all unit tests rely strictly on the Python 3.9+ standard library (zero external packages required locally).
-
-### Run Offline End-to-End CLI with Bundled Fixtures
+### 1. Run Immediately via `uvx` (Zero Clone)
 
 ```bash
+# Run cross-source R&D scan across arXiv, GitHub, and OpenAlex via uvx
+uvx --from git+https://github.com/allengoldon/rd-topic-radar-mcp \
+  rd-topic-radar-mcp \
+  --topic "agentic rag evaluation" \
+  --days-back 90 \
+  --max-output-items 20
+
+# Estimate PPE costs via CLI or run offline with bundled fixtures
+python3 -B -m src.main --estimate-cost --sources arxiv,github,openalex --max-output-items 20
 python3 -B -m src.main \
   --topic "agentic rag evaluation" \
   --fixture tests/fixtures/cli_offline_bundle.json \
@@ -202,13 +67,97 @@ python3 -B -m src.main \
   --output-md ./output/rd_radar_report.md
 ```
 
-### Estimate PPE Costs via CLI
+### 2. VS Code (`.vscode/mcp.json`)
 
-```bash
-python3 -B -m src.main --estimate-cost --sources arxiv,github,openalex --max-output-items 20
+```json
+{
+  "servers": {
+    "rd-topic-radar": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/allengoldon/rd-topic-radar-mcp",
+        "rd-topic-radar-mcp",
+        "--mcp"
+      ]
+    }
+  }
+}
 ```
 
-### Run Full Offline Unit Test Suite
+### 3. Claude Desktop / Cursor / Windsurf (`mcp.json`)
+
+```json
+{
+  "mcpServers": {
+    "rd-topic-radar": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/allengoldon/rd-topic-radar-mcp",
+        "rd-topic-radar-mcp",
+        "--mcp"
+      ]
+    }
+  }
+}
+```
+
+### 4. Hosted Cloud MCP (24×7 Zero-Maintenance)
+
+- **One-Click Cloud MCP:** [`https://mcp.apify.com/?actors=devpulse_labs/rd-topic-radar-mcp`](https://mcp.apify.com/?actors=devpulse_labs/rd-topic-radar-mcp)
+- **Apify Store Actor:** [`https://apify.com/devpulse_labs/rd-topic-radar-mcp`](https://apify.com/devpulse_labs/rd-topic-radar-mcp)
+
+---
+
+## Free CLI/MCP vs. Commercial Production Kits ($29–$49 / $99–$149 Bundle)
+
+| Capability | Free Open-Source CLI & MCP (MIT) | [MCP Production Starter Kit ($29 Starter / $49 Pro)](https://havsoul.gumroad.com/l/mcp-production-starter-kit) | [DevPulse All-Access Bundle ($99 Solo / $149 Team)](https://havsoul.gumroad.com/l/devpulse-all-access-bundle) |
+| --- | :---: | :---: | :---: |
+| Live arXiv + GitHub + OpenAlex cross-source dedup & scoring JSON + MD | ✅ | ✅ | ✅ |
+| `uvx` Stdio MCP Server + Apify Cloud MCP integration | ✅ | ✅ | ✅ |
+| **5 Hardened Python & TypeScript MCP Server Templates (DNS-Pinned SSRF + PPE Guards)** | — | ✅ | ✅ |
+| **White-label Print/PDF Dossiers + DevSecOps, FinOps & GEO/SEO Kits** ([Live Preview](https://allengoldon.github.io/previews/devsecops-compliance-dossier.html)) | — | — | ✅ |
+| **All 10+ Engineering, DevSecOps, AI FinOps, GEO/SEO & MCP Starter Kits (Save 60%+)** | — | — | ✅ |
+| **Pricing Model** | Free (MIT) / Pay-Per-Event on Apify | **One-time purchase (Commercial source license)** | **One-time purchase (All future v1.x updates)** |
+
+---
+
+## Key Capabilities & Security
+
+- **3 Official Public R&D Sources in One Unified Schema:** **arXiv Official Atom API** (`export.arxiv.org`), **GitHub Public Search & Releases API** (`api.github.com`), and **OpenAlex Public Works API** (`api.openalex.org`).
+- **Cross-Source Deduplication & Deterministic 0–100 Scoring:** Canonicalizes DOIs, versionless arXiv IDs, URLs, and titles; merges arXiv preprints with OpenAlex citation counts; scores **Relevance (40%)**, **Impact (35%)**, and **Recency (25%)** into `BREAKTHROUGH`, `HIGH`, `MEDIUM`, or `EMERGING`.
+- **SSRF-Hardened & XXE-Safe:** Enforces HTTPS port `443` host allowlist, blocks private/loopback/link-local/IMDS DNS resolutions, re-validates redirects, rejects XML `DOCTYPE`/`ENTITY`, and enforces PPE budget soft-stops.
+
+---
+
+## Pay-Per-Event (PPE) Pricing & Input Configuration
+
+| Event Identifier | Billing Trigger | Recommended Price (USD) |
+| --- | --- | ---: |
+| `apify-actor-start` | Charged once per Actor run start | `$0.005` |
+| `rd-source-query` | Charged once per official upstream API call (arXiv, GitHub search/release, OpenAlex) | `$0.008` |
+| `rd-item-enriched` | Charged once per deduplicated, scored R&D item emitted to output | `$0.002` |
+
+Standard R&D Radar run (3 sources + 2 GitHub releases, 20 items): `$0.005 + 5 × $0.008 + 20 × $0.002 = $0.085`.
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `topic` | `string` | *(required)* | Technical topic or research query to monitor across sources. |
+| `sources` / `daysBack` | `string[]` / `integer` | `["arxiv","github","openalex"]` / `90` | Official APIs and lookback window (`1–3650` days). |
+| `maxItemsPerSource` / `maxOutputItems` | `integer` | `10` / `25` | Raw records per source (`1–50`) and ranked items emitted (`1–100`). |
+| `includeGithubReleases` / `minCitationsOrStars` | `boolean` / `integer` | `true` / `0` | GitHub release inspection toggle and post-dedup impact floor. |
+| `maxTotalChargeUsd` / `includeMarkdownDigest` | `number` / `boolean` | _(optional)_ / `true` | Soft budget ceiling in USD and `REPORT.md` output toggle. |
+
+### Exposed MCP Tools & Output Artifacts
+
+- **Tools:** `search_rd_topic`, `get_source_coverage`, `estimate_ppe_cost`
+- **Output Artifacts:** Apify Dataset (`items`), Key-Value Store `SUMMARY`, Key-Value Store `REPORT.md`.
+
+---
+
+## Testing
 
 ```bash
 python3 -B -m unittest discover -s tests -v
@@ -218,7 +167,7 @@ python3 -B -m unittest discover -s tests -v
 
 ## Upgrade to Production Automation, White-Label Packs & 24×7 Hosted MCP
 
-- **Vertical Toolkit:** [**MCP Production Starter Kit ($29 Solo / $49 Team)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — 5 battle-tested Python stdlib & TypeScript MCP templates (`stdio` + Streamable HTTP) with DNS-pinned SSRF defense and PPE budget circuit breakers.
-- **Full 10-in-1 Engineering, FinOps, GEO & DevSecOps Suite (Save 60%+):** Unlock the [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle).
-- **Automated GitHub CI/CD PR Blocking Gate:** Enforce OpenAPI diffs, security headers, `llms.txt`, and SSRF checks on every PR with [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate).
+- **Vertical Toolkit:** [**MCP Production Starter Kit ($29 Starter / $49 Pro)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — 5 battle-tested Python stdlib & TypeScript MCP templates (`stdio` + Streamable HTTP) with DNS-pinned SSRF defense and PPE budget circuit breakers ([**White-Label PDF Preview**](https://allengoldon.github.io/previews/devsecops-compliance-dossier.html) — `Cmd/Ctrl+P`).
+- **Full 10-in-1 Engineering, FinOps, GEO & DevSecOps Suite (Save 60%+):** Unlock [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle).
+- **Automated GitHub CI/CD PR Blocking Gate:** Install [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate) ([Source](https://github.com/allengoldon/devpulse-ai-ready-pr-gate)).
 - **24×7 Hosted Cloud MCP & Apify Store:** Run zero-config scheduled jobs on [Apify Store (`devpulse_labs/rd-topic-radar-mcp`)](https://apify.com/devpulse_labs/rd-topic-radar-mcp) or wire Claude Desktop, Cursor, and Windsurf directly to [`https://mcp.apify.com/?actors=devpulse_labs/rd-topic-radar-mcp`](https://mcp.apify.com/?actors=devpulse_labs/rd-topic-radar-mcp) · [GitHub Source](https://github.com/allengoldon/rd-topic-radar-mcp).
