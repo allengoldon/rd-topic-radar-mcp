@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rd-topic-radar-mcp"
-version = "0.1.0"
+version = "1.0.0"
 description = "Zero-config Global R&D Topic Radar MCP aggregating arXiv, GitHub Releases/Repos, and OpenAlex scholarly signals with cross-source deduplication, impact scoring, and REPORT.md generation."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -33,6 +33,7 @@ classifiers = [
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
   "Topic :: Scientific/Engineering :: Artificial Intelligence"
 ]
 dependencies = []
